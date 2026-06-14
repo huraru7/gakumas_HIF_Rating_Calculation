@@ -1,0 +1,228 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', 'Meiryo', sans-serif;
+  background: linear-gradient(135deg, #fff0f8 0%, #f8f0ff 100%);
+  min-height: 100vh;
+  color: #333;
+}
+
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h1 {
+  text-align: center;
+  color: #b04080;
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05em;
+}
+
+h2 {
+  font-size: 1rem;
+  color: #8040a0;
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid #e0c0f0;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.4rem;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 2px 12px rgba(180, 80, 160, 0.12);
+}
+
+/* --- 入力フォーム --- */
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 0.8rem;
+}
+
+@media (max-width: 680px) {
+  .fields { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 400px) {
+  .fields { grid-template-columns: 1fr; }
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+label span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #7030a0;
+}
+
+label small {
+  font-weight: 400;
+  color: #999;
+  font-size: 0.75rem;
+}
+
+.toggle-group {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.3rem;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.78rem;
+  border: 1.5px solid #d0a0e0;
+  border-radius: 6px;
+  background: #fff;
+  color: #7030a0;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.toggle-btn.active {
+  background: #b050d0;
+  color: #fff;
+  border-color: #b050d0;
+}
+
+.input-note {
+  font-size: 0.75rem;
+  color: #b06000;
+  font-weight: 400;
+}
+
+input[type="number"] {
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid #d0a0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+input[type="number"]:focus {
+  border-color: #b050d0;
+}
+
+/* --- 現在の評価値表示 --- */
+.eval-display {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 0.6rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  min-height: 2rem;
+  transition: background 0.3s;
+}
+
+/* --- 結果テーブル --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+thead tr {
+  background: #f0e0ff;
+}
+
+th {
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  font-size: 0.82rem;
+  color: #7030a0;
+  font-weight: 700;
+}
+
+td {
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid #f0e8f8;
+}
+
+.rank-name {
+  font-weight: 700;
+  font-size: 1rem;
+  min-width: 3.5rem;
+}
+
+.score-cell {
+  font-variant-numeric: tabular-nums;
+  font-size: 1rem;
+}
+
+tr.status-achieved {
+  background: #f0fff4;
+  color: #276;
+}
+
+tr.status-achieved .rank-name {
+  color: #1a7a40;
+}
+
+tr.status-impossible {
+  background: #fff0f0;
+  color: #a00;
+  opacity: 0.6;
+}
+
+tr.status-target:hover {
+  background: #fdf0ff;
+}
+
+.r2-star-gain {
+  text-align: center;
+  font-size: 0.88rem;
+  color: #b06000;
+  min-height: 1.4rem;
+  margin-bottom: 0.2rem;
+}
+
+.param-total-display {
+  padding: 0.5rem 0.75rem;
+  background: #f5eeff;
+  border: 1.5px solid #d0a0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #7030a0;
+  min-height: 2.4rem;
+  display: flex;
+  align-items: center;
+}
+
+.total-display-label span {
+  color: #999;
+  font-weight: 400;
+}
+
+.guide {
+  text-align: center;
+  color: #aaa;
+  padding: 2rem 0;
+  font-size: 0.95rem;
+}
+
+/* ランクカラー (評価値表示) */
+.rank-S5   { background: #fff8e0; color: #8a6000; }
+.rank-S4p  { background: #fff5d0; color: #7a5000; }
+.rank-S4   { background: #fff0e8; color: #904000; }
+.rank-SSSp { background: #fce8ff; color: #800090; }
+.rank-SSS  { background: #f8e8ff; color: #8000a0; }
+.rank-SSp  { background: #eef0ff; color: #3040a0; }
+.rank-SS   { background: #e8f4ff; color: #204080; }
+.rank-none { background: #f8f8f8; color: #888; }
